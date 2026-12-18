@@ -1,5 +1,36 @@
 @import "tailwindcss";
 
-body {
-  background: #030407;
+@theme {
+  --color-brand: #0053fd;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ticker {
+    animation: ticker 30s linear infinite;
+  }
+  /* sem suporte a scroll-timeline, o conteúdo só aparece parado */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
 }

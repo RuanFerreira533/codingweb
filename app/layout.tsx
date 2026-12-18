@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Inter } from "next/font/google";
+import { Sora } from "next/font/google";
 import { content } from "@/content";
 import "./globals.css";
 
-const sans = Inter({ variable: "--font-sans", subsets: ["latin"] });
-const serif = Instrument_Serif({ variable: "--font-serif", subsets: ["latin"], weight: "400" });
+const sora = Sora({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: `${content.brand} | ${content.role}`,
@@ -13,8 +12,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${sans.variable} ${serif.variable} antialiased`}>
-      <body>{children}</body>
+    <html lang="pt-BR" className={`${sora.className} antialiased`}>
+      <body className="bg-white text-slate-900">{children}</body>
     </html>
   );
 }
