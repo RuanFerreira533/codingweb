@@ -1,6 +1,6 @@
 // Todo o texto do site sai daqui.
 const zap = (text: string) => `https://wa.me/5511999928021?text=${encodeURIComponent(text)}`;
-const brand = "CODING IA";
+const brand = "CODING";
 
 export const content = {
   brand,
