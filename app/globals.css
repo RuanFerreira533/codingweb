@@ -90,7 +90,7 @@ html {
   }
 }
 
-/* borda neon que gira quando o mouse (ou o teclado) está no card do projeto */
+/* card do projeto: sobe devagar e a borda neon aparece girando */
 @property --angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -98,24 +98,50 @@ html {
 }
 
 .neon {
-  border: 2px solid rgb(255 255 255 / 0.1);
+  position: relative;
+  box-shadow: 0 0 0 transparent;
+  transition:
+    translate 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.9s ease;
+}
+
+.neon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--angle), #0053fd40, var(--color-brand) 25%, var(--color-paper) 33%, var(--color-brand) 41%, #0053fd40 66%, #0053fd40);
+  /* deixa só o anel de 2px */
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  pointer-events: none;
 }
 
 .neon:hover,
 .neon:focus-visible {
-  border-color: transparent;
-  background:
-    linear-gradient(var(--color-ink), var(--color-ink)) padding-box,
-    conic-gradient(from var(--angle), #0053fd40, var(--color-brand) 25%, var(--color-paper) 33%, var(--color-brand) 41%, #0053fd40 66%, #0053fd40) border-box;
+  translate: 0 -10px;
   box-shadow:
-    0 0 22px #0053fd99,
-    0 0 60px #0053fd55;
+    0 24px 50px -20px #0053fd99,
+    0 0 50px #0053fd40;
+}
+
+.neon:hover::before,
+.neon:focus-visible::before {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .neon:hover,
-  .neon:focus-visible {
-    animation: neon 2.4s linear infinite;
+  .neon::before {
+    animation: neon 3s linear infinite paused;
+  }
+  .neon:hover::before,
+  .neon:focus-visible::before {
+    animation-play-state: running;
   }
 }
 

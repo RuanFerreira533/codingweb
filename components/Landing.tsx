@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- imagens já saem no tamanho certo */
 import { Fragment, type CSSProperties } from "react";
 import Preview from "@/components/Preview";
+import { NotchedProjectCard } from "@/components/ui/notched-project-card";
 import { content } from "@/content";
 
 const wrap = "mx-auto max-w-6xl px-5";
@@ -76,14 +77,7 @@ export default function Landing() {
           <ul className="mt-14 grid gap-6 md:grid-cols-3">
             {content.projects.map((p) => (
               <li key={p.url} className="reveal">
-                <a href={p.url} target="_blank" rel="noreferrer" className="block overflow-hidden neon rounded-2xl bg-ink transition-transform hover:-translate-y-1">
-                  <img src={p.image} alt={`Site ${p.title}`} width={1440} height={900} loading="lazy" className="aspect-16/10 w-full object-cover" />
-                  <div className="p-5">
-                    <h3 className="font-bold">{p.title}</h3>
-                    <p className="text-sm text-paper/65">{p.kind}</p>
-                    <span className="mt-3 inline-block text-sm font-bold text-[#5c8fff]">Ver site</span>
-                  </div>
-                </a>
+                <NotchedProjectCard href={p.url} title={p.title} description={p.kind} image={p.image} imageAlt={`Site ${p.title}`} surface="var(--color-ink)" className="neon rounded-[34px] bg-ink p-3" />
               </li>
             ))}
           </ul>
