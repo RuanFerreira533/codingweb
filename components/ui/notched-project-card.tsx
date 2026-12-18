@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element -- imagens já saem no tamanho certo */
+/* eslint-disable @next/next/no-img-element -- srcset manual, imagens já saem no tamanho certo */
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -14,7 +14,8 @@ export function NotchedProjectCard({
   title,
   description,
   image,
-  imageAlt = "",
+  srcSet,
+  sizes,
   surface,
   className,
 }: {
@@ -22,7 +23,8 @@ export function NotchedProjectCard({
   title: string;
   description?: string;
   image: string;
-  imageAlt?: string;
+  srcSet?: string;
+  sizes?: string;
   surface: string;
   className?: string;
 }) {
@@ -33,9 +35,12 @@ export function NotchedProjectCard({
         <div className="relative aspect-16/11 overflow-hidden rounded-[22px]">
           <img
             src={image}
-            alt={imageAlt}
+            srcSet={srcSet}
+            sizes={sizes}
+            alt=""
             loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover object-top transition-[filter,scale] duration-700 ease-out group-hover:scale-[1.04] [@media(hover:hover)]:grayscale [@media(hover:hover)]:group-hover:grayscale-0 [@media(hover:hover)]:group-focus-visible:grayscale-0"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-top transition-[filter,scale] duration-700 ease-out motion-reduce:transition-none group-hover:scale-[1.04] motion-reduce:group-hover:scale-100 [@media(hover:hover)]:grayscale [@media(hover:hover)]:group-hover:grayscale-0 [@media(hover:hover)]:group-focus-visible:grayscale-0"
           />
         </div>
         <div
@@ -64,11 +69,15 @@ export function NotchedProjectCard({
           className="absolute right-0 bottom-0 flex items-center justify-center rounded-full bg-white/10 transition-colors duration-500 group-hover:bg-brand"
           style={{ width: DISC, height: DISC }}
         >
-          <ArrowUpRight className="size-5 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowUpRight className="size-5" />
         </span>
       </div>
-      <h3 className="mt-5 px-1 text-xl font-bold tracking-tight">{title}</h3>
-      {description && <p className="mt-1 px-1 pb-1 text-sm text-paper/65">{description}</p>}
+      <h3 className="mt-5 px-1 text-xl font-bold tracking-tight">
+        {title}
+        <span className="sr-only"> (abre em nova aba)</span>
+      </h3>
+      {description && <p className="mt-1 px-1 text-sm text-paper/65">{description}</p>}
+      <span aria-hidden className="mt-3 px-1 pb-1 text-sm font-bold text-link">Ver site</span>
     </a>
   );
 }

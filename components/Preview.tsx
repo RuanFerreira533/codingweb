@@ -56,7 +56,7 @@ function Screen({ kind }: { kind: PreviewKind }) {
         {[["Pomada", "24 un"], ["Shampoo", "12 un"], ["Óleo de barba", "Acabando"]].map(([name, qty]) => (
           <li key={name} className="flex justify-between rounded-md bg-white/8 px-3 py-2">
             {name}
-            <span className={qty === "Acabando" ? "font-bold text-[#5c8fff]" : "text-paper/60"}>{qty}</span>
+            <span className={qty === "Acabando" ? "font-bold text-link" : "text-paper/60"}>{qty}</span>
           </li>
         ))}
       </ul>

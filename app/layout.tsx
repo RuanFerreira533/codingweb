@@ -7,8 +7,8 @@ const sora = Sora({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://usecoding.vercel.app"),
-  title: `${content.brand} | Sites e sistemas para negócios locais`,
-  description: "Sites, agendamento online e sistemas de gestão. Fale com a CODING pelo WhatsApp.",
+  title: content.seo.title,
+  description: content.seo.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
