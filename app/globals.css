@@ -1,7 +1,12 @@
 @import "tailwindcss";
 
 @theme {
+  /* paleta da logo: preto, azul elétrico e branco */
   --color-brand: #0053fd;
+  --color-ink: #000000;
+  --color-surface: #080b14;
+  --color-navy: #06102e;
+  --color-paper: #f4f5fa;
 }
 
 html {
@@ -26,7 +31,7 @@ html {
   inset: auto 0 -0.04em;
   height: 0.08em;
   border-radius: 1em;
-  background: currentColor;
+  background: var(--color-brand);
   transform-origin: left;
 }
 

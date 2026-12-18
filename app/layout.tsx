@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={`${sora.className} antialiased`}>
-      <body className="bg-white text-slate-900">{children}</body>
+      <body className="bg-ink text-paper">{children}</body>
     </html>
   );
 }
