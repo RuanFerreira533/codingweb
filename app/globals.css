@@ -89,3 +89,38 @@ html {
     translate: 0 32px;
   }
 }
+
+/* borda neon que gira quando o mouse (ou o teclado) está no card do projeto */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.neon {
+  border: 2px solid rgb(255 255 255 / 0.1);
+}
+
+.neon:hover,
+.neon:focus-visible {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--color-ink), var(--color-ink)) padding-box,
+    conic-gradient(from var(--angle), #0053fd40, var(--color-brand) 25%, var(--color-paper) 33%, var(--color-brand) 41%, #0053fd40 66%, #0053fd40) border-box;
+  box-shadow:
+    0 0 22px #0053fd99,
+    0 0 60px #0053fd55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .neon:hover,
+  .neon:focus-visible {
+    animation: neon 2.4s linear infinite;
+  }
+}
+
+@keyframes neon {
+  to {
+    --angle: 360deg;
+  }
+}

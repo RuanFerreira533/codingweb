@@ -76,7 +76,7 @@ export default function Landing() {
           <ul className="mt-14 grid gap-6 md:grid-cols-3">
             {content.projects.map((p) => (
               <li key={p.url} className="reveal">
-                <a href={p.url} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-2xl border border-white/10 bg-ink transition-transform hover:-translate-y-1">
+                <a href={p.url} target="_blank" rel="noreferrer" className="block overflow-hidden neon rounded-2xl bg-ink transition-transform hover:-translate-y-1">
                   <img src={p.image} alt={`Site ${p.title}`} width={1440} height={900} loading="lazy" className="aspect-16/10 w-full object-cover" />
                   <div className="p-5">
                     <h3 className="font-bold">{p.title}</h3>
