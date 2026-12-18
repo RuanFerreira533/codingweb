@@ -5,7 +5,7 @@ const brand = "CODING";
 export const content = {
   brand,
   role: "Sites • Sistemas • Tecnologia",
-  description: "Para barbearia, estúdio, personal e comércio local: site, agenda e controle do dia a dia.",
+  description: "Criamos o site e as ferramentas que o seu negócio precisa para atender melhor.",
   whatsapp: zap(`Olá! Vi o site da ${brand} e quero saber como ter um site ou agendamento online. Meu negócio é: `),
   instagram: { handle: "@coding.sys", url: "https://www.instagram.com/coding.sys/" },
   nav: [
@@ -16,7 +16,7 @@ export const content = {
   title: "Site e agendamento online para o seu negócio.",
   seo: {
     title: `Site e agendamento online para negócio local | ${brand}`,
-    description: "Site, agendamento online e sistema de gestão para barbearia, estúdio, personal e comércio local. Peça pelo WhatsApp.",
+    description: "Site, agendamento online e sistema de gestão para o seu negócio. Peça pelo WhatsApp.",
   },
   services: [
     { title: "Site profissional", preview: "site" as const, text: "Seu negócio na internet, com serviços, mapa e botão de WhatsApp.", url: zap("Olá! Quero um site para o meu negócio. Ele é: ") },
