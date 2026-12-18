@@ -13,7 +13,7 @@ export const content = {
     { label: "O que fazemos", href: "#servicos" },
     { label: "Como funciona", href: "#processo" },
   ],
-  title: "Site e agendamento online para o seu negócio.",
+  title: "Presença digital que faz o seu negócio crescer.",
   seo: {
     title: `Site e agendamento online para negócio local | ${brand}`,
     description: "Site, agendamento online e sistema de gestão para o seu negócio. Peça pelo WhatsApp.",
