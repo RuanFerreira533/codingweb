@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- imagens já saem no tamanho certo */
 import { Fragment, type CSSProperties } from "react";
+import Preview from "@/components/Preview";
 import { content } from "@/content";
 
 const wrap = "mx-auto max-w-6xl px-5";
@@ -94,7 +95,7 @@ export default function Landing() {
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {content.services.map((s) => (
             <li key={s.title} className="reveal rounded-2xl border border-white/10 bg-surface p-7">
-              <span className="block h-1 w-10 rounded-full bg-brand" />
+              <Preview kind={s.preview} />
               <h3 className="mt-5 text-lg font-bold">{s.title}</h3>
               <p className="mt-2 text-paper/65">{s.text}</p>
               <a href={s.url} aria-label={`Perguntar no WhatsApp sobre ${s.title}`} className="mt-3 inline-block py-3 text-sm font-bold text-[#5c8fff] hover:underline">Perguntar no WhatsApp</a>

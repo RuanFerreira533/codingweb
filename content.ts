@@ -14,12 +14,12 @@ export const content = {
   ],
   title: "Sites e sistemas para o seu negócio crescer.",
   services: [
-    { title: "Site profissional", text: "Sua empresa apresentada com clareza, com serviços, mapa e botão de WhatsApp.", url: zap("Olá! Quero um site para a minha empresa.") },
-    { title: "Página de divulgação", text: "Uma página direta para divulgar um produto ou serviço e receber contatos.", url: zap("Olá! Quero uma página para divulgar um produto ou serviço.") },
-    { title: "Agendamento online", text: "O cliente escolhe serviço, profissional e horário. Você só confirma.", url: zap("Olá! Quero agendamento online no meu negócio.") },
-    { title: "Sistema de gestão", text: "Agenda, clientes, vendas e caixa no mesmo lugar.", url: zap("Olá! Quero um sistema de gestão.") },
-    { title: "Controle de estoque", text: "Custo, preço e quantidade de cada produto, com toda entrada e saída registrada.", url: zap("Olá! Quero controlar o meu estoque.") },
-    { title: "Catálogos e convites", text: "Produtos com preço claro, ou convite online com confirmação de presença.", url: zap("Olá! Quero um catálogo ou convite online.") },
+    { title: "Site profissional", preview: "site" as const, text: "Sua empresa apresentada com clareza, com serviços, mapa e botão de WhatsApp.", url: zap("Olá! Quero um site para a minha empresa.") },
+    { title: "Página de divulgação", preview: "pagina" as const, text: "Uma página direta para divulgar um produto ou serviço e receber contatos.", url: zap("Olá! Quero uma página para divulgar um produto ou serviço.") },
+    { title: "Agendamento online", preview: "agenda" as const, text: "O cliente escolhe serviço, profissional e horário. Você só confirma.", url: zap("Olá! Quero agendamento online no meu negócio.") },
+    { title: "Sistema de gestão", preview: "painel" as const, text: "Agenda, clientes, vendas e caixa no mesmo lugar.", url: zap("Olá! Quero um sistema de gestão.") },
+    { title: "Controle de estoque", preview: "estoque" as const, text: "Custo, preço e quantidade de cada produto, com toda entrada e saída registrada.", url: zap("Olá! Quero controlar o meu estoque.") },
+    { title: "Catálogos", preview: "catalogo" as const, text: "Produtos e serviços com preço claro, para o cliente escolher antes de chamar.", url: zap("Olá! Quero um catálogo online.") },
   ],
   projects: [
     { title: "Mauro Junior Tattoo", kind: "Estúdio de tatuagem", url: "https://mauro-junior-tattoo.vercel.app/", image: "/projetos/mauro-junior-tattoo-2x.webp" },
