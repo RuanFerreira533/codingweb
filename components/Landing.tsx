@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- imagens já saem no tamanho certo */
+import { Fragment, type CSSProperties } from "react";
 import { content } from "@/content";
 
 const wrap = "mx-auto max-w-6xl px-5";
@@ -18,6 +19,8 @@ function Brand() {
 
 export default function Landing() {
   const ticker = content.services.map((s) => s.title);
+  const words = content.title.split(" ");
+  const delay = (s: number) => ({ animationDelay: `${s}s` });
   return (
     <>
       <div className="relative flex min-h-svh flex-col overflow-hidden bg-brand text-white">
@@ -34,10 +37,26 @@ export default function Landing() {
           </a>
         </header>
         <main className={`${wrap} relative flex flex-1 flex-col items-center justify-center pb-24 text-center`}>
-          <p className="text-xs font-semibold tracking-[.3em] uppercase">{content.role}</p>
-          <h1 className="mt-6 max-w-4xl text-4xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-7xl">{content.title}</h1>
-          <p className="mt-6 max-w-xl text-lg text-white/85">{content.description}</p>
-          <a href={content.whatsapp} className={`${button} mt-10 bg-white text-brand`}>Chamar no WhatsApp</a>
+          <p className="text-xs font-semibold tracking-[.3em] uppercase">
+            {content.role.split(" • ").map((part, i) => (
+              <Fragment key={part}>
+                {i > 0 && " • "}
+                <span className="rise inline-block" style={delay(i * 0.1)}>{part}</span>
+              </Fragment>
+            ))}
+          </p>
+          <h1 aria-label={content.title} className="mt-6 max-w-4xl text-4xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-7xl">
+            {words.map((word, i) => (
+              <Fragment key={i}>
+                {i > 0 && " "}
+                <span aria-hidden="true" className="word">
+                  <span className={i === words.length - 1 ? "word-mark" : undefined} style={{ "--d": `${0.2 + i * 0.07}s` } as CSSProperties}>{word}</span>
+                </span>
+              </Fragment>
+            ))}
+          </h1>
+          <p className="rise mt-6 max-w-xl text-lg text-white/85" style={delay(0.8)}>{content.description}</p>
+          <a href={content.whatsapp} className={`${button} rise mt-10 bg-white text-brand`} style={delay(0.95)}>Chamar no WhatsApp</a>
         </main>
       </div>
 
@@ -49,23 +68,10 @@ export default function Landing() {
         </div>
       </div>
 
-      <section id="servicos" className={`${wrap} py-24`}>
-        <h2 className={h2}>O que fazemos</h2>
-        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {content.services.map((s) => (
-            <li key={s.title} className="reveal rounded-2xl border border-slate-200 p-7">
-              <span className="block h-1 w-10 rounded-full bg-brand" />
-              <h3 className="mt-5 text-lg font-bold">{s.title}</h3>
-              <p className="mt-2 text-slate-600">{s.text}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <section id="projetos" className="bg-slate-100 py-24">
         <div className={wrap}>
           <h2 className={h2}>Projetos no ar</h2>
-          <p className="mt-4 text-center text-slate-600">Toque em um projeto para visitar o site.</p>
+          <p className="mt-4 text-center text-slate-600">Sites que você pode visitar agora.</p>
           <ul className="mt-14 grid gap-6 md:grid-cols-3">
             {content.projects.map((p) => (
               <li key={p.url} className="reveal">
@@ -74,12 +80,27 @@ export default function Landing() {
                   <div className="p-5">
                     <h3 className="font-bold">{p.title}</h3>
                     <p className="text-sm text-slate-600">{p.kind}</p>
+                    <span className="mt-3 inline-block text-sm font-bold text-brand">Ver site</span>
                   </div>
                 </a>
               </li>
             ))}
           </ul>
         </div>
+      </section>
+
+      <section id="servicos" className={`${wrap} py-24`}>
+        <h2 className={h2}>O que fazemos</h2>
+        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {content.services.map((s) => (
+            <li key={s.title} className="reveal rounded-2xl border border-slate-200 p-7">
+              <span className="block h-1 w-10 rounded-full bg-brand" />
+              <h3 className="mt-5 text-lg font-bold">{s.title}</h3>
+              <p className="mt-2 text-slate-600">{s.text}</p>
+              <a href={s.url} aria-label={`Perguntar no WhatsApp sobre ${s.title}`} className="mt-3 inline-block py-3 text-sm font-bold text-brand hover:underline">Perguntar no WhatsApp</a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section id="processo" className="bg-brand py-24 text-white">
@@ -99,16 +120,24 @@ export default function Landing() {
 
       <section className={`${wrap} py-28 text-center`}>
         <h2 className={h2}>Vamos colocar sua empresa na internet?</h2>
+        <p className="mt-5 text-slate-600">Conte o que sua empresa faz e o que você precisa. A conversa é pelo WhatsApp.</p>
         <a href={content.whatsapp} className={`${button} mt-10 bg-brand text-white`}>Falar com a CODING</a>
       </section>
 
-      <footer className="bg-black py-14 text-white">
+      <footer className="bg-black pt-14 pb-28 text-white md:pb-14">
         <div className={`${wrap} flex flex-col items-center gap-6 text-sm`}>
           <img src="/logo-horizontal.webp" alt={content.brand} className="w-64" />
-          <a href={content.instagram.url} className="font-semibold hover:underline">{content.instagram.handle}</a>
+          <div className="flex gap-6 font-semibold">
+            <a href={content.whatsapp} className="hover:underline">WhatsApp</a>
+            <a href={content.instagram.url} className="hover:underline">{content.instagram.handle}</a>
+          </div>
           <p className="text-white/60">© {content.brand} · {content.role}</p>
         </div>
       </footer>
+
+      <a href={content.whatsapp} className="fixed inset-x-4 bottom-4 z-10 rounded-full bg-brand py-4 text-center font-bold text-white shadow-xl ring-1 ring-white/40 md:hidden">
+        Chamar no WhatsApp
+      </a>
     </>
   );
 }
