@@ -2,11 +2,11 @@
 const zap = (text: string) => `https://wa.me/5511999928021?text=${encodeURIComponent(text)}`;
 
 export const content = {
-  brand: "CODING",
+  brand: "CODING IA",
   role: "Sites • Sistemas • Tecnologia",
   description: "Transformando ideias em experiências digitais.",
   whatsapp: zap("Olá! Quero conversar sobre um projeto."),
-  instagram: { handle: "@coding.com.br", url: "https://www.instagram.com/coding.com.br/" },
+  instagram: { handle: "@coding.sys", url: "https://www.instagram.com/coding.sys/" },
   nav: [
     { label: "Projetos", href: "#projetos" },
     { label: "O que fazemos", href: "#servicos" },
