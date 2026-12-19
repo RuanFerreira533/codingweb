@@ -36,6 +36,22 @@ details[open] .faq-icon {
   transform: rotate(45deg);
 }
 
+/* resposta do FAQ abre/fecha suave, em CSS puro (sem JS): a altura anima de
+   0fr a 1fr, o texto fica recortado por baixo até a transição terminar */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+details[open] .faq-panel {
+  grid-template-rows: 1fr;
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-panel {
+    transition: none;
+  }
+}
+
 /* sublinhado que cresce da esquerda, via transform (não text-decoration) */
 .link-underline {
   position: relative;
@@ -90,10 +106,6 @@ details[open] .faq-icon {
   .word-mark::after {
     animation: mark 0.5s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--d) + 0.55s) backwards;
   }
-  /* bolhas do chat em "Como funciona": entrada escalonada só quando o celular aparece */
-  .chat-bubble {
-    animation: bubble-in 0.4s ease-out backwards;
-  }
   /* sem suporte a scroll-timeline, o conteúdo só aparece parado */
   @supports (animation-timeline: view()) {
     .reveal {
@@ -101,7 +113,20 @@ details[open] .faq-icon {
       animation-timeline: view();
       animation-range: entry 0% entry 60%;
     }
+    /* mensagens do chat em "Como funciona": a rolagem pela entrada do celular
+       (.chat-timeline) é repartida entre as mensagens via --d (0,1,2…), cada
+       uma na sua fatia — por isso aparecem uma de cada vez, na ordem da conversa */
+    .msg {
+      --d: 0;
+      animation: bubble-in linear both;
+      animation-timeline: --chat;
+      animation-range: entry calc(var(--d) * 6%) entry calc(var(--d) * 6% + 22%);
+    }
   }
+}
+
+.chat-timeline {
+  view-timeline-name: --chat;
 }
 
 @keyframes rise {

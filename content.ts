@@ -2,12 +2,11 @@
 const zap = (text: string) => `https://wa.me/5511999928021?text=${encodeURIComponent(text)}`;
 const brand = "CODING";
 
-// bolha de "Como funciona" (ver ChatDemo.tsx): cliente/coding têm texto, link/badge só marcam o card de link
+// bolha de "Como funciona" (ver ChatDemo.tsx): cliente/coding têm texto, link só marca o card de link
 export type ChatItem =
   | { type: "cliente"; text: string }
   | { type: "coding"; text: string }
-  | { type: "link" }
-  | { type: "badge" };
+  | { type: "link" };
 
 export const content = {
   brand,
@@ -38,10 +37,12 @@ export const content = {
     { title: "Charme Barbearia", kind: "Barbearia", url: "https://charme-barbershop.vercel.app/", image: "/projetos/charme-barbershop" },
     { title: "Thomás Barbosa", kind: "Personal trainer", url: "https://thomasbarbosa.vercel.app/", image: "/projetos/thomasbarbosa" },
   ],
-  // cada etapa soma suas bolhas às das etapas anteriores (ver ChatDemo.tsx)
+  // uma conversa só, contada em ordem: cada etapa soma suas bolhas à conversa (ver ChatDemo.tsx).
+  // `summary` é a versão em texto simples, só para leitor de tela (a conversa em si é ilustrativa).
   steps: [
     {
       title: "Conversa",
+      summary: "Você conta pelo WhatsApp o que faz e o que precisa.",
       items: [
         { type: "cliente", text: "Tenho uma barbearia e quero um site" },
         { type: "coding", text: "Perfeito! Me conta mais sobre o seu negócio" },
@@ -49,6 +50,7 @@ export const content = {
     },
     {
       title: "Primeira versão",
+      summary: "Você recebe o link para ver no celular.",
       items: [
         { type: "link" },
         { type: "coding", text: "Primeira versão pronta, dá uma olhada" },
@@ -56,6 +58,7 @@ export const content = {
     },
     {
       title: "Ajustes",
+      summary: "Você pede as mudanças até ficar do seu jeito.",
       items: [
         { type: "cliente", text: "Troca essa cor pro azul" },
         { type: "coding", text: "Feito ✅" },
@@ -63,12 +66,12 @@ export const content = {
     },
     {
       title: "No ar",
+      summary: "Publicamos no seu domínio e entregamos funcionando.",
       items: [
         { type: "coding", text: "Site no ar: seunegocio.com.br 🎉" },
-        { type: "badge" },
       ],
     },
-  ] as { title: string; items: ChatItem[] }[],
+  ] as { title: string; summary: string; items: ChatItem[] }[],
   faq: [
     { q: "Quanto custa um site?", a: "O valor depende do que você precisa. A gente combina certinho na conversa pelo WhatsApp." },
     { q: "Quanto tempo demora para ficar pronto?", a: "Depende do tamanho do projeto. O prazo é combinado assim que a gente entender o que você precisa." },

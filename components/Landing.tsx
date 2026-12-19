@@ -122,17 +122,15 @@ export default function Landing() {
           <div className={wrap}>
             <p className={label}>Passo a passo</p>
             <h2 id="t-processo" className={h2}>Como funciona</h2>
-            <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {content.steps.map((s, i) => (
-                <li key={s.title} className="reveal border-t-2 border-brand pt-5">
-                  <span className="text-3xl font-extrabold text-brand">0{i + 1}</span>
-                  <h3 className="mt-3 font-bold tracking-wide uppercase">{s.title}</h3>
-                  <div className="mt-3">
-                    <ChatDemo stepIndex={i} />
-                  </div>
-                </li>
+            {/* a conversa abaixo é ilustrativa; para leitor de tela, os passos reais */}
+            <ol className="sr-only">
+              {content.steps.map((s) => (
+                <li key={s.title}>{s.title}: {s.summary}</li>
               ))}
             </ol>
+            <div className="mt-12">
+              <ChatDemo />
+            </div>
           </div>
         </section>
 
