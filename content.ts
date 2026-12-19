@@ -2,6 +2,13 @@
 const zap = (text: string) => `https://wa.me/5511999928021?text=${encodeURIComponent(text)}`;
 const brand = "CODING";
 
+// bolha de "Como funciona" (ver ChatDemo.tsx): cliente/coding têm texto, link/badge só marcam o card de link
+export type ChatItem =
+  | { type: "cliente"; text: string }
+  | { type: "coding"; text: string }
+  | { type: "link" }
+  | { type: "badge" };
+
 export const content = {
   brand,
   role: "Sites • Sistemas • Tecnologia",
@@ -31,10 +38,44 @@ export const content = {
     { title: "Charme Barbearia", kind: "Barbearia", url: "https://charme-barbershop.vercel.app/", image: "/projetos/charme-barbershop" },
     { title: "Thomás Barbosa", kind: "Personal trainer", url: "https://thomasbarbosa.vercel.app/", image: "/projetos/thomasbarbosa" },
   ],
+  // cada etapa soma suas bolhas às das etapas anteriores (ver ChatDemo.tsx)
   steps: [
-    { title: "Conversa", text: "Você conta o que faz e o que precisa, pelo WhatsApp." },
-    { title: "Primeira versão", text: "Montamos e enviamos o link para você ver no celular." },
-    { title: "Ajustes", text: "Você pede as mudanças até ficar do seu jeito." },
-    { title: "No ar", text: "Publicamos no seu domínio e entregamos funcionando." },
+    {
+      title: "Conversa",
+      items: [
+        { type: "cliente", text: "Tenho uma barbearia e quero um site" },
+        { type: "coding", text: "Perfeito! Me conta mais sobre o seu negócio" },
+      ],
+    },
+    {
+      title: "Primeira versão",
+      items: [
+        { type: "link" },
+        { type: "coding", text: "Primeira versão pronta, dá uma olhada" },
+      ],
+    },
+    {
+      title: "Ajustes",
+      items: [
+        { type: "cliente", text: "Troca essa cor pro azul" },
+        { type: "coding", text: "Feito ✅" },
+      ],
+    },
+    {
+      title: "No ar",
+      items: [
+        { type: "coding", text: "Site no ar: seunegocio.com.br 🎉" },
+        { type: "badge" },
+      ],
+    },
+  ] as { title: string; items: ChatItem[] }[],
+  faq: [
+    { q: "Quanto custa um site?", a: "O valor depende do que você precisa. A gente combina certinho na conversa pelo WhatsApp." },
+    { q: "Quanto tempo demora para ficar pronto?", a: "Depende do tamanho do projeto. O prazo é combinado assim que a gente entender o que você precisa." },
+    { q: "Preciso já ter domínio e hospedagem?", a: "Não. A gente cuida disso e explica tudo durante a conversa." },
+    { q: "O site funciona bem no celular?", a: "Sim. Todo site é pensado primeiro para o celular, que é onde a maioria dos seus clientes acessa." },
+    { q: "Dá para mudar o site depois de pronto?", a: "Dá. Você pede ajustes durante a entrega, e depois também dá pra conversar sobre mudanças." },
+    { q: "Como funciona o pagamento?", a: "A forma de pagamento é combinada direto com você, conforme o projeto." },
+    { q: "Preciso entender de tecnologia para pedir um site?", a: "Não precisa. Você conta o que faz e o que precisa, a gente cuida da parte técnica." },
   ],
 };

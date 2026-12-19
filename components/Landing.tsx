@@ -1,13 +1,17 @@
 /* eslint-disable @next/next/no-img-element -- imagens já saem no tamanho certo */
 import { Fragment, type CSSProperties } from "react";
 import Preview from "@/components/Preview";
+import { ChatDemo } from "@/components/ChatDemo";
+import Faq from "@/components/Faq";
 import { NotchedProjectCard } from "@/components/ui/notched-project-card";
 import { content } from "@/content";
 
 const wrap = "mx-auto max-w-6xl px-5";
 const h2 = "mt-3 text-center text-3xl font-extrabold tracking-tight text-balance sm:text-5xl";
 const label = "text-center text-xs font-semibold tracking-[.3em] text-link uppercase";
-const button = "rounded-full px-8 py-4 font-bold transition-transform hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+// 150ms/scale leve nos botões de WhatsApp (header, CTA final, fixo mobile)
+const waHover = "transition-transform duration-150 ease-out hover:scale-[1.03] motion-reduce:transition-none motion-reduce:hover:scale-100";
+const button = `rounded-full px-8 py-4 font-bold ${waHover}`;
 
 function Brand() {
   return (
@@ -35,10 +39,10 @@ export default function Landing() {
         <Brand />
         <nav aria-label="Principal" className="hidden gap-8 text-sm font-semibold md:flex">
           {content.nav.map((l) => (
-            <a key={l.href} href={l.href} className="py-2 hover:underline">{l.label}</a>
+            <a key={l.href} href={l.href} className="link-underline py-2">{l.label}</a>
           ))}
         </nav>
-        <a href={content.whatsapp} className="rounded-full border border-white/50 px-4 py-2 text-sm font-semibold hover:bg-paper hover:text-ink">
+        <a href={content.whatsapp} className={`rounded-full border border-white/50 px-4 py-2 text-sm font-semibold hover:bg-paper hover:text-ink ${waHover}`}>
           WhatsApp
         </a>
       </header>
@@ -104,7 +108,7 @@ export default function Landing() {
           <h2 id="t-servicos" className={h2}>O que fazemos</h2>
           <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {content.services.map((s) => (
-              <li key={s.title} className="reveal rounded-2xl border border-white/10 bg-surface p-7">
+              <li key={s.title} className="reveal rounded-2xl border border-white/10 bg-surface p-7 transition-colors duration-300 hover:border-brand/30">
                 <Preview kind={s.preview} />
                 <h3 className="mt-5 text-lg font-bold">{s.title}</h3>
                 <p className="mt-2 text-paper/65">{s.text}</p>
@@ -123,12 +127,16 @@ export default function Landing() {
                 <li key={s.title} className="reveal border-t-2 border-brand pt-5">
                   <span className="text-3xl font-extrabold text-brand">0{i + 1}</span>
                   <h3 className="mt-3 font-bold tracking-wide uppercase">{s.title}</h3>
-                  <p className="mt-2 text-white/85">{s.text}</p>
+                  <div className="mt-3">
+                    <ChatDemo stepIndex={i} />
+                  </div>
                 </li>
               ))}
             </ol>
           </div>
         </section>
+
+        <Faq />
 
         <section aria-labelledby="t-contato" className={`${wrap} py-20 text-center`}>
           <h2 id="t-contato" className="text-center text-3xl font-extrabold tracking-tight text-balance sm:text-5xl">Quer um site ou agendamento para o seu negócio?</h2>
@@ -145,14 +153,14 @@ export default function Landing() {
         <div className={`${wrap} flex flex-col items-center gap-5 text-sm`}>
           <img src="/logo-horizontal.webp" alt={content.brand} width={670} height={165} loading="lazy" decoding="async" className="h-auto w-40" />
           <div className="flex gap-4 font-semibold">
-            <a href={content.whatsapp} className="px-2 py-2 hover:underline">WhatsApp</a>
-            <a href={content.instagram.url} className="px-2 py-2 hover:underline">{content.instagram.handle}</a>
+            <a href={content.whatsapp} className="link-underline px-2 py-2">WhatsApp</a>
+            <a href={content.instagram.url} className="link-underline px-2 py-2">{content.instagram.handle}</a>
           </div>
           <p className="text-white/60">© {content.brand} · {content.role}</p>
         </div>
       </footer>
 
-      <a href={content.whatsapp} className="fixed inset-x-4 bottom-4 z-10 rounded-full bg-brand py-4 text-center font-bold text-white shadow-xl ring-1 ring-white/40 md:hidden">
+      <a href={content.whatsapp} className={`fixed inset-x-4 bottom-4 z-10 rounded-full bg-brand py-4 text-center font-bold text-white shadow-xl ring-1 ring-white/40 md:hidden ${waHover}`}>
         Chamar no WhatsApp
       </a>
     </div>
